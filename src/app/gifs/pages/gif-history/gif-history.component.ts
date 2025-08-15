@@ -1,0 +1,23 @@
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import {toSignal} from "@angular/core/rxjs-interop"
+import { map } from 'rxjs';
+import { GifsService } from '../../service/gifs.service';
+import { GifListComponent } from "../../component/gif-list/gif-list.component";
+@Component({
+  selector: 'app-gif-history',
+  imports: [GifListComponent],
+  templateUrl: './gif-history.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+
+export default class GifHistoryComponent { 
+  private gifService = inject(GifsService);  
+
+  query = toSignal(
+    inject(ActivatedRoute).params.pipe(map(params => params["query"]))
+  )
+  
+  gifsByKey = computed(()=> this.gifService.getHistoryGifs(this.query()) )
+
+}

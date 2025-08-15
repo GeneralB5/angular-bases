@@ -1,0 +1,5 @@
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    @for (gif of gifsArrayReq(); track gif.id) {
+        <app-gif-list-item [gifReq]="gif" />    
+    }
+</div>
